@@ -45,7 +45,7 @@ impl AsyncWorld {
 	}
 
 	/// Applies the given `Command` to the world.
-	pub async fn apply<C: Command>(&self, command: C) {
+	pub async fn apply<C: Command<Out = ()>>(&self, command: C) {
 		self.0.send_single(BoxedCommand::new(command)).await
 	}
 
@@ -211,6 +211,8 @@ impl<R: Resource> AsyncResource<R> {
 struct WriteMessage<M: Message>(M);
 
 impl<M: Message> Command for WriteMessage<M> {
+	type Out = ();
+
 	fn apply(self, world: &mut World) {
 		world
 			.write_message(self.0)

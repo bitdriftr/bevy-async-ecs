@@ -11,7 +11,7 @@ pub struct BoxedCommand(CommandQueue);
 
 impl BoxedCommand {
 	/// Constructs a new `BoxedCommand` from the given Bevy command.
-	pub fn new<C: Command>(inner: C) -> Self {
+	pub fn new<C: Command<Out = ()>>(inner: C) -> Self {
 		Self({
 			let mut queue = CommandQueue::default();
 			queue.push(inner);
@@ -33,6 +33,8 @@ impl From<BoxedCommand> for CommandQueue {
 }
 
 impl Command for BoxedCommand {
+	type Out = ();
+
 	fn apply(mut self, world: &mut World) {
 		self.0.apply(world);
 	}
@@ -56,7 +58,7 @@ impl CommandQueueBuilder {
 	/// Push a command into the `CommandQueue`.
 	///
 	/// This function is meant to be chained.
-	pub fn push<C: Command>(mut self, command: C) -> Self {
+	pub fn push<C: Command<Out = ()>>(mut self, command: C) -> Self {
 		self.inner.push(command);
 		self
 	}
