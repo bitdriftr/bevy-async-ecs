@@ -10,10 +10,10 @@ keywords = ["bevy", "ecs", "async", "game"]
 categories = ["game-engines", "asynchronous"]
 
 [dependencies]
-bevy_app = { version = "0.19", default-features = false }
-bevy_log = { version = "0.19", default-features = false }
-bevy_platform = { version = "0.19", default-features = false }
-bevy_ecs = { version = "0.19", default-features = false }
+bevy_app = { version = "0.20", default-features = false }
+bevy_log = { version = "0.20", default-features = false }
+bevy_platform = { version = "0.20", default-features = false }
+bevy_ecs = { version = "0.20", default-features = false }
 async-channel = "2"
 futures-lite = "2"
 pin-project-lite = "0.2"
@@ -21,4 +21,4 @@ pin-project-lite = "0.2"
 [dev-dependencies]
 pollster = "0.4"
 rand = { version = "0.9", default-features = false, features = ["os_rng", "small_rng"] }
-bevy = "0.19"
+bevy = "0.20"
